@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Usuarios</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="number" id="edad" placeholder="Edad">
+<button id="agregar">Agregar</button>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Edad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody id="tablaBody"></tbody>
+</table>
+
+
+    <script>
+        const nombreInput = document.getElementById("nombre");
+const edadInput = document.getElementById("edad");
+const btnAgregar = document.getElementById("agregar");
+const tablaBody = document.getElementById("tablaBody");
+
+let datos = [];
+
+btnAgregar.addEventListener("click", () => {
+  const nombre = nombreInput.value;
+  const edad = edadInput.value;
+
+  if (!nombre || !edad) return;
+
+  datos.push({ nombre, edad });
+
+  renderTabla();
+
+  nombreInput.value = "";
+  edadInput.value = "";
+});
+
+function renderTabla() {
+  tablaBody.innerHTML = "";
+
+  datos.forEach((persona, index) => {
+    const fila = document.createElement("tr");
+
+    fila.innerHTML = `
+      <td>${persona.nombre}</td>
+      <td>${persona.edad}</td>
+      <td>
+        <button onclick="eliminar(${index})">❌</button>
+      </td>
+    `;
+
+    tablaBody.appendChild(fila);
+  });
+}
+
+function eliminar(index) {
+  datos.splice(index, 1);
+  renderTabla();
+}
+
+    </script>
+    
+</body>
+</html>
